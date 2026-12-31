@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia de treino da Lilian Maravilhosa</title>
+<meta name="claude:search" content="App de progressão de musculação. A pessoa registra séries por treino (inferior A, inferior B, superior), recebe carga sugerida, adiciona exercícios, anota a fase do ciclo e compara a evolução em tabelas e gráficos.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#17302d;--soft:#566d69;--line:#cbd8d5;--ac:#8a2f62;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c1b;--card:#182927;--ink:#e6f0ee;--soft:#9db4b0;--line:#2f4744;--ac:#f09cc9;--on:#2b0b1d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101c1b;--card:#182927;--ink:#e6f0ee;--soft:#9db4b0;--line:#2f4744;--ac:#f09cc9;--on:#2b0b1d;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:14px}h1{margin:0 0 10px;font-size:1.5rem}h2{font-size:1.1rem;margin:20px 0 6px}
+nav{display:flex;gap:4px}nav button{margin:0;padding:8px 2px;background:var(--card);color:var(--ink);border:1px solid var(--line)}nav button[aria-selected=true]{background:var(--ac);color:var(--on)}
+label{display:block;font-weight:600;margin-top:10px}select,input,button{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--ac);color:var(--on);font-weight:600;margin-top:12px;border:0}
+.r{display:flex;gap:8px}.r>*{flex:1;min-width:0}
+.out{margin-top:12px;padding:12px;background:var(--card);border-left:5px solid var(--ac);border-radius:6px}
+.w{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
+td button{margin:0;padding:3px 8px;width:auto}svg{width:100%;background:var(--card);border-radius:6px}svg text{fill:var(--soft);font-size:11px}
+small,.s{color:var(--soft)}dialog{width:min(90%,340px);border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}button.lk{display:inline;width:auto;margin:0;padding:0;background:none;color:var(--ac);text-decoration:underline;border-radius:0}section{display:none}section.on{display:block}
+[hidden]{display:none!important}nav button{font-size:.82rem}
+button.i{width:30px;height:30px;padding:0;margin:0 0 0 6px;border-radius:50%;vertical-align:middle;font:italic 700 17px Georgia,serif}
+#login{max-width:340px;margin:12vh auto;padding:16px}#dl p{margin:8px 0}
+</style></head><body><div id="login"><h1>Guia de treino da Lilian Maravilhosa 💗</h1>
+<label for="lu">Usuário</label><input id="lu" autocomplete="username" autocapitalize="none">
+<label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password">
+<button id="lb">Entrar</button><p id="lm" role="alert"></p></div>
+<main hidden>
+<h1>Guia de treino da Lilian Maravilhosa<button type="button" class="i" id="ib" aria-label="Recadinho do Luis">i</button></h1>
+<dialog id="dl"><h2>Pra minha Lilian 🦉💗</h2>
+<p>Meu bonzinho, aqui é o Luis, seu namorado coruja, babão e com muito orgulho.</p>
+<p>Fiz este cantinho porque quero você bem de saúde, feliz e se sentindo a mulher mais poderosa do mundo (spoiler: você já é).</p>
+<p>Vou me dedicar junto pra você alcançar seus objetivos: ficar boa de saúde e entrar linda no seu vestido de formatura.</p>
+<p>E nós dois já combinamos: uns pernão Ortobom Plus Max, essa bunda maravilhosamente incrível (que você já tem, só vamos caprichar) e belas costas esculpidas no Monte Olimpo.</p>
+<p>Em cada série, lembra que tem alguém torcendo por você. Nos dias fortes eu aplaudo, nos dias cansados eu cuido. Te amo, meu bonzinho.</p>
+<button type="button" id="ic">Também te amo</button></dialog>
+<nav id="nav"></nav><p class="s" id="st">Carregando registros…</p>
+<section id="t0">
+<div class="out" id="sem"></div>
+<div class="r"><div><label for="dt">Dia</label><input type="date" id="dt"></div><div><label for="tp">Treino</label><select id="tp"><option>Inf A</option><option>Inf B</option><option>Superior</option></select></div></div>
+<label for="ex">Exercício</label><select id="ex"></select>
+<button type="button" id="rep">Repetir última série</button>
+<label for="wk">Tipo de semana</label><select id="wk"><option value="0">Adaptação</option><option value="1">Progresso</option><option value="2">Pesada</option><option value="3">Metabólica</option></select>
+<div class="r"><div><label for="kg">Carga (kg)</label><input id="kg" type="number" inputmode="decimal" step="0.5" min="0"></div><div><label for="rp">Reps</label><input id="rp" type="number" inputmode="numeric" min="1"></div><div><label><button type="button" class="lk" id="eh" aria-haspopup="dialog">Esforço</button></label><select id="pe" aria-label="Esforço"></select></div></div>
+<label for="tc">Tipo de carga</label><select id="tc"><option value="Livre">Peso livre (total)</option><option value="Máquina">Máquina</option><option value="Unilateral">Unilateral (peso de um lado)</option><option value="Polia móvel">Polia móvel</option></select>
+<small>Esforço 7 = sobravam 3 reps; 8 = 2; 9 = 1; 10 = falha.</small>
+<div class="out" id="out"></div><p id="pr" role="status"></p>
+<div class="r"><div><label for="ds">Descanso</label><select id="ds"><option value="45">45 s</option><option value="60">60 s</option><option value="90" selected>90 s</option><option value="120">2 min</option><option value="150">2 min 30</option><option value="180">3 min</option></select></div><div><label for="tm">Cronômetro</label><button type="button" id="tm" style="margin:0">Iniciar</button></div></div><button id="save">Salvar série</button><button id="cx" hidden>Cancelar edição</button>
+<h2>Séries do dia</h2><div class="w" id="day"></div>
+<h2>Todas as séries</h2><div class="w" id="all"></div>
+<button type="button" id="end">Terminei o treino</button><p id="em" role="status"></p>
+</section>
+<section id="t4">
+<div class="out" id="cd"></div><label for="fd">Data da formatura</label><input type="date" id="fd">
+<h2>Água hoje</h2><div class="out" id="ag"></div><div class="r"><button id="am">− copo</button><button id="ap">+ copo (250 ml)</button></div>
+<h2>Medidas (1 vez por semana)</h2><div class="r"><div><label for="mc">Cintura (cm)</label><input id="mc" type="number" inputmode="decimal"></div><div><label for="mq">Quadril (cm)</label><input id="mq" type="number" inputmode="decimal"></div><div><label for="mp">Peso (kg)</label><input id="mp" type="number" inputmode="decimal"></div></div>
+<button id="ms">Salvar medidas de hoje</button><div class="w" id="md"></div>
+<h2>Cópia de segurança</h2><button id="ex1">Baixar backup</button><label for="im">Restaurar backup</label><input type="file" id="im" accept=".json"><p id="bm" role="status"></p><button id="out1">Sair</button>
+</section>
+<section id="t1">
+<h2>Primeiro treino × atual</h2><div class="w" id="cmp"></div>
+<h2>Autoavaliações</h2><div class="w" id="fa"></div>
+<label for="gx">Exercício dos gráficos</label><select id="gx"></select><div id="gr"></div>
+</section>
+<section id="t2">
+<label for="ini">1º dia da última menstruação</label><input type="date" id="ini">
+<div class="r"><div><label for="cl">Ciclo (dias)</label><input id="cl" type="number" value="28"></div><div><label for="fl">Fluxo (dias)</label><input id="fl" type="number" value="5"></div></div>
+<label for="fs">Fase atual</label><select id="fs"><option value="">Calcular pela data</option><option>Menstrual</option><option>Folicular</option><option>Ovulatória</option><option>Lútea</option></select>
+<button id="sc">Salvar ciclo</button><div class="out" id="ci"></div>
+<p class="s">A fase por data é aproximada e não serve como método contraceptivo. Ajuste o treino pelo esforço e pelos sintomas do dia, não só pela fase.</p>
+</section>
+<section id="t3">
+<label for="nn">Nome do exercício</label><input id="nn" maxlength="50">
+<label for="nt">Treino</label><select id="nt"><option>Inf A</option><option>Inf B</option><option>Superior</option></select>
+<div class="r"><div><label for="mi">Reps mínimas</label><input id="mi" type="number" value="10"></div><div><label for="ma">Reps máximas</label><input id="ma" type="number" value="12"></div></div>
+<button id="add">Adicionar exercício</button><button id="cy" hidden>Cancelar edição</button><h2>Exercícios</h2><div class="w" id="lst"></div>
+</section>
+<dialog id="de" aria-labelledby="det"><h2 id="det">Como calcular o esforço</h2><p>Ao terminar a série, pergunte: quantas repetições ainda sairiam com boa técnica? <b>Esforço = 10 − repetições que sobraram.</b></p><table><tr><th>Nota</th><th>Sobravam</th></tr><tr><td>4</td><td>6 reps, muito leve</td></tr><tr><td>5–6</td><td>4 ou mais, leve</td></tr><tr><td>7</td><td>3</td></tr><tr><td>8</td><td>2</td></tr><tr><td>9</td><td>1</td></tr><tr><td>10</td><td>nenhuma (falha)</td></tr></table><p><small>Exemplo: fez 10 reps e conseguiria mais 2, esforço 8. Dor articular ou técnica ruim: pare.</small></p><button id="fe" autofocus>Fechar</button></dialog>
+<dialog id="df" aria-labelledby="dft"><h2 id="dft">Como foi o treino?</h2><p class="s">0 = nada, 10 = máximo</p>
+<label for="q0">Foi pesado?</label><select id="q0"></select><label for="q1">Está cansada?</label><select id="q1"></select><label for="q2">Foi difícil?</label><select id="q2"></select><label for="q3">Qualidade do último sono</label><select id="q3"></select><label for="q4">Alimentação antes do treino</label><select id="q4"></select>
+<div class="r"><button id="fc">Cancelar</button><button id="fs2">Salvar</button></div></dialog>
+<dialog id="dg" aria-labelledby="dm"><p id="dm"></p><div class="r"><button id="no" autofocus>Cancelar</button><button id="yes">Sim, apagar</button></div></dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const base=(t,a)=>a.map(x=>({n:x[0],t,a:x[1],b:x[2]}));
+const B=[...base("Inf A",[["Elevação pélvica",8,10],["Leg press 45°",8,10],["Extensora",12,15],["Cadeira flexora",12,15],["Abdutora",12,15],["Panturrilha em pé",12,15]]),...base("Inf B",[["RDL",8,10],["Elevação pélvica",8,10],["Mesa flexora",12,15],["Hack / agachamento",8,10],["Abdutora",12,15],["Abdômen",12,15]]),...base("Superior",[["Puxada frente",10,15],["Supino inclinado",10,15],["Remada unilateral",10,15],["Elevação lateral",12,12],["Bíceps no cabo",10,10],["Tríceps no cabo",10,10]])];
+const D={series:{},exercicios:{},ciclo:{},fim:{},medidas:{},extra:{}};let db=null;
+const vals=c=>Object.entries(D[c]).map(([id,v])=>({...v,id}));
+const EX=()=>[...B.map((e,i)=>({...e,...D.exercicios["b"+i],id:undefined,bid:"b"+i})),...vals("exercicios").filter(e=>!/^b\d+$/.test(e.id))];
+let ed=null,edEx=null;const key=s=>s.x+(s.tc?" ("+s.tc+")":"");
+const edb=(c,id)=>"<button data-c='"+c+"' data-e='"+esc(id)+"'>Editar</button> ";
+const S=()=>vals("series").sort((a,b)=>a.d.localeCompare(b.d)||a.ts-b.ts);
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),br=d=>d.split("-").reverse().slice(0,2).join("/");
+const num=n=>(Math.round(n*2)/2).toLocaleString("pt-BR"),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const table=(h,r)=>r.length?"<table><tr>"+h.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+r.map(l=>"<tr>"+l.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</table>":"<p class='s'>Nenhum registro ainda.</p>";
+function local(){try{localStorage.setItem("app",JSON.stringify(D))}catch(e){}}
+async function put(c,id,v){D[c][id]=v;render();try{if(db)await db.collection(c).doc(id).set(v);else local()}catch(e){$("st").textContent="Não salvou. Confira a conexão e tente de novo."}}
+async function del(c,id){delete D[c][id];render();try{if(db)await db.collection(c).doc(id).delete();else local()}catch(e){$("st").textContent="Não apagou. Tente de novo."}}
+const phase=(d,l,f)=>d<=f?"Menstrual":d<l-15?"Folicular":d<=l-12?"Ovulatória":"Lútea";
+function cycle(){const c=D.ciclo.atual;if(!c)return null;let day=0;if(c.ini){const n=Math.round((Date.parse(iso(new Date()))-Date.parse(c.ini))/864e5);if(n>=0)day=n%c.l+1}return{day,f:c.fs||(day?phase(day,c.l,c.f):"")}}
+function calc(){
+ const e=EX().filter(x=>x.t==$("tp").value).find(x=>x.n==$("ex").value),k=+$("kg").value,r=+$("rp").value,p=+$("pe").value,w=+$("wk").value;
+ if(!e)return null;
+ const tc=$("tc").value,last=S().filter(s=>s.x==e.n&&s.id!=ed&&(!s.tc||s.tc==tc)).pop(),prev=last?"Última: "+num(last.k)+" kg × "+last.r+", esforço "+last.p+" ("+br(last.d)+")":"Primeiro registro deste exercício";
+ if(!(k>0&&r>0)){$("out").textContent=prev+". Faixa: "+e.a+"–"+e.b+" reps.";return null}
+ const T=[5.5,7,8,8][w],[lo,hi]=faixa(e,w),rm=k*(1+(r+10-p)/30),pc=w?1/(1+((lo+hi)/2+10-T)/30):.5,dif=p-T;
+ const tip=dif<=-1.5?"Leve para a semana: suba um degrau.":dif>=1.5?"Pesado: reduza 5–10%.":r>=hi&&dif<=0?"Topo da faixa: suba na próxima.":r<lo&&p>=7?"Abaixo da faixa: reduza um pouco.":"Mantenha e tente mais 1 rep.";
+ $("out").innerHTML="1RM estimado <b>"+num(rm)+" kg</b>. Sugestão da semana: <b>"+num(rm*pc)+" kg</b> ("+Math.round(pc*100)+"%), "+(lo==hi?lo:lo+"–"+hi)+" reps, esforço "+["5–6","7","8","7–8"][w]+".<br>"+["Foco em técnica e amplitude.","Tente somar 1 rep ou um degrau de carga.","Menos reps, mais carga e descanso longo.","Mais reps, carga menor e descanso curto."][w]+"<br>"+tip+(tc=="Unilateral"?"<br>Valores por lado. Os dois lados somam "+num(k*2)+" kg.":tc=="Polia móvel"?"<br>Força real aproximada: "+num(k/2)+" kg, se a polia móvel dividir a carga (varia com o aparelho).":tc=="Máquina"?"<br>Compare só na mesma máquina.":"<br>Some a barra ao peso das anilhas.")+"<br><small>"+esc(prev)+"</small>";
+ return{tc,x:e.n,t:e.t,d:$("dt").value,k,r,p,w,rm:Math.round(rm*10)/10}
+}
+function chart(t,v,d){const lo=Math.min(...v),hi=Math.max(...v),X=i=>v.length>1?20+i*280/(v.length-1):160,Y=n=>hi>lo?90-(n-lo)/(hi-lo)*65:58;
+ return"<h2>"+t+"</h2><svg viewBox='0 0 320 115' role='img' aria-label='"+t+"'><polyline fill='none' stroke='var(--ac)' stroke-width='3' points='"+v.map((n,i)=>X(i)+","+Y(n)).join(" ")+"'/>"+v.map((n,i)=>"<circle cx='"+X(i)+"' cy='"+Y(n)+"' r='3' fill='var(--ac)'/>").join("")+"<text x='6' y='14'>mín "+num(lo)+" · máx "+num(hi)+"</text><text x='6' y='110'>"+br(d[0])+"</text><text x='314' y='110' text-anchor='end'>"+br(d[d.length-1])+"</text></svg>"}
+function sessions(name){const m={};S().filter(s=>key(s)==name).forEach(s=>(m[s.d]=m[s.d]||[]).push(s));const avg=(a,k)=>a.reduce((t,s)=>t+s[k],0)/a.length;
+ return Object.entries(m).map(([d,a])=>({d,k:Math.max(...a.map(s=>s.k)),r:avg(a,"r"),p:avg(a,"p"),rm:Math.max(...a.map(s=>s.rm))}))}
+function opts(sel,list){const v=sel.value;sel.innerHTML=list.map(n=>"<option>"+esc(n)+"</option>").join("");if(list.includes(v))sel.value=v}
+function render(){
+ opts($("ex"),EX().filter(x=>x.t==$("tp").value).map(x=>x.n));
+ const done=[...new Set(S().map(key))];opts($("gx"),done);
+ $("day").innerHTML=table(["Exercício","Carga × reps","Esf.",""],S().filter(s=>s.d==$("dt").value).map(s=>[esc(key(s))+"<br><small>"+s.t+(s.f?", "+s.f:"")+"</small>",num(s.k)+" × "+s.r,s.p,edb("series",s.id)+"<button data-c='series' data-id='"+esc(s.id)+"'>Apagar</button>"]));
+ $("all").innerHTML=table(["Dia","Série",""],S().reverse().map(s=>[br(s.d),esc(key(s))+"<br><small>"+s.t+", "+num(s.k)+" kg × "+s.r+", esforço "+s.p+"</small>",edb("series",s.id)+"<button data-c='series' data-id='"+esc(s.id)+"'>Apagar</button>"]));
+ const h=new Date();h.setDate(h.getDate()-(h.getDay()+6)%7);const wkS=S().filter(s=>s.d>=iso(h)&&s.d<=iso(new Date()));
+ $("sem").innerHTML="Esta semana: <b>"+pl(new Set(wkS.map(s=>s.d)).size,"dia")+"</b> e <b>"+pl(wkS.length,"série")+"</b><br><small>"+["Inf A","Inf B","Superior"].map(t=>t+": "+wkS.filter(s=>s.t==t).length).join(", ")+"</small>";
+ $("fa").innerHTML=table(["Dia","Peso","Cans.","Dif.","Sono","Comida"],vals("fim").sort((a,b)=>b.d.localeCompare(a.d)).map(f=>[br(f.d)+"<br><small>"+f.t+"</small>",...f.q]));
+ $("cmp").innerHTML=table(["Exercício","Carga","Reps","Esforço","1RM"],done.map(n=>{const a=sessions(n),i=a[0],f=a[a.length-1],c=k=>num(i[k])+" → "+num(f[k]);return[esc(n),c("k"),c("r"),c("p"),c("rm")+"<br><small>"+(f.rm>=i.rm?"+":"")+Math.round((f.rm/i.rm-1)*100)+"%</small>"]}));
+ const a=sessions($("gx").value),d=a.map(s=>s.d);
+ $("gr").innerHTML=a.length?[["Carga máxima (kg)","k"],["Repetições (média)","r"],["Esforço percebido (média)","p"],["1RM estimado (kg)","rm"]].map(g=>chart(g[0],a.map(s=>s[g[1]]),d)).join(""):"";
+ $("lst").innerHTML=table(["Exercício","Treino","Reps",""],EX().map(e=>[esc(e.n),e.t,e.a+"–"+e.b,edb("exercicios",e.id||e.bid)+(e.id?"<button data-c='exercicios' data-id='"+esc(e.id)+"'>Apagar</button>":"")]));
+ const c=cycle();$("ci").textContent=c&&c.f?"Fase: "+c.f+(c.day?" (dia "+c.day+" do ciclo)":""):"Informe a data ou a fase.";
+ meta();calc()
+}
+function tab(n){[0,1,2,3,4].forEach(i=>{$("t"+i).className=i==n?"on":"";$("nav").children[i].setAttribute("aria-selected",i==n)})}
+["Treino","Progresso","Ciclo","Exercícios","Meta"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>tab(i);$("nav").append(b)});
+for(let v=10;v>=4;v--)$("pe").add(new Option(v,v));$("pe").value=7;$("dt").value=iso(new Date());
+["tp","dt","gx"].forEach(i=>$(i).onchange=render);["ex","wk","kg","rp","pe","tc"].forEach(i=>$(i).oninput=calc);
+$("save").disabled=$("add").disabled=$("sc").disabled=true;
+$("save").onclick=()=>{const s=calc();if(!s||!s.d){$("out").textContent="Preencha dia, carga e reps.";return}const c=cycle(),id=ed,old=S().filter(x=>key(x)==key(s)&&x.id!=id);$("pr").textContent=old.length&&s.rm>Math.max(...old.map(x=>x.rm))?"Novo recorde de 1RM estimado em "+s.x+"!":"";if(!id)rest();if(id){stopS();put("series",id,{...D.series[id],...s})}else put("series",uid(),{...s,ts:Date.now(),f:s.d==iso(new Date())&&c?c.f:""});$("rp").value="";calc()};
+function stopS(){ed=null;$("save").textContent="Salvar série";$("cx").hidden=true}
+function stopE(){edEx=null;$("nn").value="";$("add").textContent="Adicionar exercício";$("cy").hidden=true}
+let fim=0,iv=null;
+function rest(){fim=Date.now()+$("ds").value*1000;clearInterval(iv);iv=setInterval(tick,250);tick()}
+function tick(){const s=Math.ceil((fim-Date.now())/1000);if(s>0){$("tm").textContent=s+" s (parar)";return}clearInterval(iv);iv=null;$("tm").textContent="Pode ir!";if(navigator.vibrate)navigator.vibrate(300)}
+$("tm").onclick=()=>{if(iv){clearInterval(iv);iv=null;$("tm").textContent="Iniciar"}else rest()};
+$("rep").onclick=()=>{const s=S().filter(x=>x.x==$("ex").value).pop();if(!s){$("pr").textContent="Ainda não há série deste exercício.";return}$("kg").value=s.k;$("rp").value=s.r;$("pe").value=s.p;if(s.tc)$("tc").value=s.tc;calc()};
+function pl(n,p){return n+" "+p+(n==1?"":"s")}
+function faixa(e,w){return w==2?[e.a,e.a]:w==3?[Math.max(15,e.b),Math.max(15,e.b)]:[e.a,e.b]}
+function desc(){const e=EX().find(x=>x.t==$("tp").value&&x.n==$("ex").value),w=+$("wk").value,iso1=e&&e.a>=12;$("ds").value=(iso1?[60,90,120,45]:[90,120,180,60])[w]}
+["ex","wk","tp"].forEach(i=>$(i).addEventListener("change",desc));
+for(let i=0;i<5;i++){for(let v=0;v<=10;v++)$("q"+i).add(new Option(v,v));$("q"+i).value=5}
+$("end").onclick=()=>{if(!S().some(s=>s.d==$("dt").value&&s.t==$("tp").value)){$("em").textContent="Salve ao menos uma série deste treino antes.";return}$("df").showModal()};
+$("fc").onclick=()=>$("df").close();
+$("fs2").onclick=()=>{const q=[0,1,2,3,4].map(i=>+$("q"+i).value),d=$("dt").value,t=$("tp").value;$("df").close();$("em").textContent=q[1]>=8||q[3]<=4||q[4]<=3?"Treino encerrado. Cansaço alto, sono ou alimentação ruins: no próximo, se persistir, reduza 5–10% da carga.":"Treino encerrado e avaliação salva.";put("fim",d+"-"+t.replace(" ",""),{d,t,q})};
+$("cx").onclick=()=>{stopS();$("rp").value="";render()};$("cy").onclick=stopE;
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-e]");if(!b)return;const id=b.dataset.e;
+ if(b.dataset.c=="series"){const s=D.series[id];if(!s)return;ed=id;$("dt").value=s.d;$("tp").value=s.t;render();$("ex").value=s.x;$("wk").value=s.w||0;$("kg").value=s.k;$("rp").value=s.r;$("pe").value=s.p;$("tc").value=s.tc||"Livre";$("save").textContent="Salvar alteração";$("cx").hidden=false;desc();calc();tab(0)}
+ else{const e=EX().find(x=>(x.id||x.bid)==id);if(!e)return;edEx={id,n:e.n,t:e.t};$("nn").value=e.n;$("nt").value=e.t;$("mi").value=e.a;$("ma").value=e.b;$("add").textContent="Salvar alteração";$("cy").hidden=false}
+ scrollTo(0,0)});
+$("add").onclick=()=>{const n=$("nn").value.trim(),a=+$("mi").value,b=+$("ma").value,t=$("nt").value;if(!n||!(a>0&&b>=a)||EX().some(e=>e.n==n&&e.t==t&&(e.id||e.bid)!=(edEx&&edEx.id)))return;const o=edEx;stopE();put("exercicios",o?o.id:uid(),{n,t,a,b});if(o)S().filter(s=>s.x==o.n&&s.t==o.t).forEach(({id,...s})=>put("series",id,{...s,x:n,t}))};
+$("sc").onclick=()=>put("ciclo","atual",{ini:$("ini").value,l:+$("cl").value||28,f:+$("fl").value||5,fs:$("fs").value});
+let alvo=null;document.addEventListener("click",ev=>{const b=ev.target.closest("[data-id]");if(!b)return;alvo=[b.dataset.c,b.dataset.id];const v=D[alvo[0]][alvo[1]];if(!v)return;$("dm").textContent=alvo[0]=="series"?"Apagar mesmo a série de "+v.x+" ("+br(v.d)+", "+num(v.k)+" kg × "+v.r+")?":"Apagar mesmo o exercício "+v.n+"?";$("dg").showModal()});
+$("eh").onclick=()=>$("de").showModal();$("fe").onclick=()=>$("de").close();
+$("no").onclick=()=>$("dg").close();$("yes").onclick=()=>{$("dg").close();del(...alvo)};
+function fill(){const c=D.ciclo.atual;if(c){$("ini").value=c.ini;$("cl").value=c.l;$("fl").value=c.f;$("fs").value=c.fs}}
+function ready(msg){$("st").textContent=msg;$("save").disabled=$("add").disabled=$("sc").disabled=false;
+ try{const o=JSON.parse(localStorage.getItem("log"));if(o){o.forEach((s,i)=>{const [dd,mm,yy]=s.d.split("/"),e=B.find(x=>x.n==s.x);put("series","antiga-"+s.d.replace(/\//g,"")+"-"+i,{x:s.x,t:e?e.t:"Inf A",d:yy+"-"+mm+"-"+dd,k:s.k,r:s.r,p:s.p,rm:s.k*(1+(s.r+10-s.p)/30),ts:i,f:""})});localStorage.removeItem("log")}}catch(e){}}
+tab(0);render();desc();
+async function start(){
+ if(!db){try{Object.assign(D,JSON.parse(localStorage.getItem("app"))||{})}catch(e){}fill();render();ready("Registros salvos só neste aparelho.");return}
+ const got=new Set();
+ Object.keys(D).forEach(c=>db.collection(c).onSnapshot(q=>{D[c]={};q.docs.forEach(s=>D[c][s.id]={...s.data()});if(c=="ciclo")fill();render();if(got.size<Object.keys(D).length){got.add(c);if(got.size==Object.keys(D).length)ready("")}},()=>{$("st").textContent="Não foi possível carregar os registros. Reabra a página."}))
+}
+function hoje(){return iso(new Date())}
+function meta(){const f=D.extra.formatura,a=D.extra["agua-"+hoje()],n=a?a.n:0;
+ if(f&&f.d){$("fd").value=f.d;const q=Math.round((Date.parse(f.d)-Date.parse(hoje()))/864e5);$("cd").textContent=q>0?(q==1?"Falta 1 dia":"Faltam "+q+" dias")+" para o vestido brilhar 🎓":q==0?"É hoje! Você está linda 🎓":"Formatura celebrada 💗"}else $("cd").textContent="Coloque a data da formatura para começar a contagem.";
+ $("ag").textContent=pl(n,"copo")+" ("+(n*250/1000).toLocaleString("pt-BR")+" L)";
+ $("md").innerHTML=table(["Dia","Cintura","Quadril","Peso"],vals("medidas").sort((a,b)=>b.id.localeCompare(a.id)).map(m=>[br(m.id),m.c||"–",m.q||"–",m.p||"–"]))}
+const agua=x=>{const k="agua-"+hoje(),a=D.extra[k];put("extra",k,{n:Math.max(0,(a?a.n:0)+x)})};
+$("ap").onclick=()=>agua(1);$("am").onclick=()=>agua(-1);
+$("fd").onchange=()=>put("extra","formatura",{d:$("fd").value});
+$("ms").onclick=()=>{const c=+$("mc").value,q=+$("mq").value,p=+$("mp").value;if(c||q||p)put("medidas",hoje(),{c,q,p})};
+$("ex1").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="backup-treino-"+hoje()+".json";a.click()};
+$("im").onchange=async()=>{try{const o=JSON.parse(await $("im").files[0].text());for(const c in D)for(const id in o[c]||{})await put(c,id,o[c][id]);fill();render();$("bm").textContent="Backup restaurado."}catch(e){$("bm").textContent="Esse arquivo não é um backup válido."}};
+$("ib").onclick=()=>$("dl").showModal();$("ic").onclick=()=>$("dl").close();
+
+/* ===== BANCO DE DADOS: cole aqui os dados do Supabase ===== */
+const SUPA_URL="https://vjusznochqvzkybroojy.supabase.co";
+const SUPA_KEY="sb_publishable_60fE-HRuTnMJUUOlWJn5RQ_9AyfeEIX";
+/* Vazio = salva só neste aparelho */
+let sb=null;
+function banco(){const t=()=>sb.from("registros"),ok=r=>{if(r.error)throw r.error;return r};
+ return{collection:col=>({doc:id=>({set:async data=>ok(await t().upsert({col,id,data})),delete:async()=>ok(await t().delete().match({col,id}))}),
+  onSnapshot:(f,err)=>{const load=async()=>{try{let all=[],i=0,r;do{r=ok(await t().select("id,data").eq("col",col).order("id").range(i,i+999));all=all.concat(r.data);i+=1000}while(r.data.length==1000);f({docs:all.map(x=>({id:x.id,data:()=>x.data}))})}catch(e){err(e)}};load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()})}})}}
+async function enter(){$("login").hidden=true;document.querySelector("main").hidden=false;if(sb)db=banco();await start()}
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+$("lb").onclick=async()=>{const u=$("lu").value.trim().toLowerCase(),p=$("lp").value.normalize("NFC");$("lm").textContent="";
+ if(SUPA_URL){if(!sb){$("lm").textContent="Sem conexão com o banco. Recarregue a página.";return}const{error}=await sb.auth.signInWithPassword({email:u+"@treino.app",password:p});if(error){$("lm").textContent="Não entrou. Confira usuário, senha e internet.";return}}
+ else{if(u!="lilian"||await hash(p)!="368122e131c64803e000c864f0689fac0f6f2aa585574958a6e16825a75a073e"){$("lm").textContent="Usuário ou senha incorretos.";return}try{localStorage.setItem("ok","1")}catch(e){}}
+ $("lp").value="";enter()};
+$("lp").onkeydown=e=>{if(e.key=="Enter")$("lb").click()};
+$("out1").onclick=async()=>{if(sb)await sb.auth.signOut();try{localStorage.removeItem("ok")}catch(e){}location.reload()};
+(async()=>{if(SUPA_URL&&window.supabase){sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);const{data}=await sb.auth.getSession();if(data.session)enter()}
+ else if(!SUPA_URL){let k;try{k=localStorage.getItem("ok")}catch(e){}if(k)enter()}})();
+</script></body></html>
