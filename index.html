@@ -21,11 +21,15 @@ small,.s{color:var(--soft)}dialog{width:min(90%,340px);border:1px solid var(--li
 [hidden]{display:none!important}nav button{font-size:.82rem}
 button.i{width:30px;height:30px;padding:0;margin:0 0 0 6px;border-radius:50%;vertical-align:middle;font:italic 700 17px Georgia,serif}
 #login{max-width:340px;margin:12vh auto;padding:16px}#dl p{margin:8px 0}
+#bg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat}#bg:not([hidden])+*{position:relative}dialog textarea{width:100%;font:inherit;padding:10px;border-radius:8px;background:var(--card);color:var(--ink)}#rt{white-space:pre-wrap}
 </style></head><body><div id="login"><h1>Guia de treino da Lilian Maravilhosa 💗</h1>
 <label for="lu">Usuário</label><input id="lu" autocomplete="username" autocapitalize="none">
 <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password">
 <button id="lb">Entrar</button><p id="lm" role="alert"></p></div>
-<main hidden>
+<div id="bg" hidden></div><main hidden>
+<dialog id="dr"><h2>Recadinho pra você 💌</h2><p id="rt"></p><button type="button" id="rf">Fechar</button></dialog>
+<dialog id="ds2"><h2>Cantinho secreto 🤫</h2><label for="rw">Recado que aparece quando ela entrar</label><textarea id="rw" rows="5" maxlength="1000"></textarea><button type="button" id="rs">Salvar recado</button>
+<label for="ft">Adicionar foto de fundo</label><input type="file" id="ft" accept="image/*"><p id="fm" role="status"></p><button type="button" id="fx">Apagar todas as fotos</button><button type="button" id="sf">Fechar</button></dialog>
 <h1>Guia de treino da Lilian Maravilhosa<button type="button" class="i" id="ib" aria-label="Recadinho do Luis">i</button></h1>
 <dialog id="dl"><h2>Pra minha Lilian 🦉💗</h2>
 <p>Meu bonzinho, aqui é o Luis, seu namorado coruja, babão e com muito orgulho.</p>
@@ -86,7 +90,7 @@ button.i{width:30px;height:30px;padding:0;margin:0 0 0 6px;border-radius:50%;ver
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const base=(t,a)=>a.map(x=>({n:x[0],t,a:x[1],b:x[2]}));
 const B=[...base("Inf A",[["Elevação pélvica",8,10],["Leg press 45°",8,10],["Extensora",12,15],["Cadeira flexora",12,15],["Abdutora",12,15],["Panturrilha em pé",12,15]]),...base("Inf B",[["RDL",8,10],["Elevação pélvica",8,10],["Mesa flexora",12,15],["Hack / agachamento",8,10],["Abdutora",12,15],["Abdômen",12,15]]),...base("Superior",[["Puxada frente",10,15],["Supino inclinado",10,15],["Remada unilateral",10,15],["Elevação lateral",12,12],["Bíceps no cabo",10,10],["Tríceps no cabo",10,10]])];
-const D={series:{},exercicios:{},ciclo:{},fim:{},medidas:{},extra:{}};let db=null;
+const D={series:{},exercicios:{},ciclo:{},fim:{},medidas:{},extra:{},fundo:{}};let db=null;
 const vals=c=>Object.entries(D[c]).map(([id,v])=>({...v,id}));
 const EX=()=>[...B.map((e,i)=>({...e,...D.exercicios["b"+i],id:undefined,bid:"b"+i})),...vals("exercicios").filter(e=>!/^b\d+$/.test(e.id))];
 let ed=null,edEx=null;const key=s=>s.x+(s.tc?" ("+s.tc+")":"");
@@ -128,7 +132,7 @@ function render(){
  $("gr").innerHTML=a.length?[["Carga máxima (kg)","k"],["Repetições (média)","r"],["Esforço percebido (média)","p"],["1RM estimado (kg)","rm"]].map(g=>chart(g[0],a.map(s=>s[g[1]]),d)).join(""):"";
  $("lst").innerHTML=table(["Exercício","Treino","Reps",""],EX().map(e=>[esc(e.n),e.t,e.a+"–"+e.b,edb("exercicios",e.id||e.bid)+(e.id?"<button data-c='exercicios' data-id='"+esc(e.id)+"'>Apagar</button>":"")]));
  const c=cycle();$("ci").textContent=c&&c.f?"Fase: "+c.f+(c.day?" (dia "+c.day+" do ciclo)":""):"Informe a data ou a fase.";
- meta();calc()
+ meta();surpresa();calc()
 }
 function tab(n){[0,1,2,3,4].forEach(i=>{$("t"+i).className=i==n?"on":"";$("nav").children[i].setAttribute("aria-selected",i==n)})}
 ["Treino","Progresso","Ciclo","Exercícios","Meta"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>tab(i);$("nav").append(b)});
@@ -192,6 +196,15 @@ function banco(){const t=()=>sb.from("registros"),ok=r=>{if(r.error)throw r.erro
  return{collection:col=>({doc:id=>({set:async data=>ok(await t().upsert({col,id,data})),delete:async()=>ok(await t().delete().match({col,id}))}),
   onSnapshot:(f,err)=>{const load=async()=>{try{let all=[],i=0,r;do{r=ok(await t().select("id,data").eq("col",col).order("id").range(i,i+999));all=all.concat(r.data);i+=1000}while(r.data.length==1000);f({docs:all.map(x=>({id:x.id,data:()=>x.data}))})}catch(e){err(e)}};load();document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()})}})}}
 async function enter(){$("login").hidden=true;document.querySelector("main").hidden=false;if(sb)db=banco();await start()}
+let visto=false,foto=null,toques=0,tt;
+function surpresa(){if($("login").hidden){const ids=Object.keys(D.fundo);if(!D.fundo[foto])foto=ids[Math.floor(Math.random()*ids.length)]||null;
+ const b=$("bg");b.hidden=!foto;if(foto&&b.dataset.f!=foto){b.dataset.f=foto;b.style.backgroundImage="linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 70%,transparent)),url("+D.fundo[foto].img+")"}
+ const r=D.extra.recado;if(!visto&&r&&r.t){visto=true;$("rt").textContent=r.t;$("dr").showModal()}}}
+document.querySelector("main h1").addEventListener("click",e=>{if(e.target.closest("button"))return;clearTimeout(tt);tt=setTimeout(()=>toques=0,1500);if(++toques==5){toques=0;$("rw").value=D.extra.recado?D.extra.recado.t:"";$("fm").textContent="";$("ds2").showModal()}});
+$("rf").onclick=()=>$("dr").close();$("sf").onclick=()=>$("ds2").close();
+$("rs").onclick=async()=>{visto=true;await put("extra","recado",{t:$("rw").value.trim()});$("fm").textContent=$("st").textContent.startsWith("Não")?$("st").textContent:"Recado salvo."};
+$("ft").onchange=async()=>{try{const i=await createImageBitmap($("ft").files[0]),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);const id=uid();foto=id;await put("fundo",id,{img:c.toDataURL("image/jpeg",.75)});$("fm").textContent=$("st").textContent.startsWith("Não")?$("st").textContent:"Foto salva."}catch(e){$("fm").textContent="Não consegui abrir essa imagem. Tente JPG ou PNG."}$("ft").value=""};
+$("fx").onclick=async()=>{if($("fx").dataset.ok){for(const id of Object.keys(D.fundo))await del("fundo",id);delete $("fx").dataset.ok;$("fx").textContent="Apagar todas as fotos";$("fm").textContent="Fotos apagadas."}else{$("fx").dataset.ok=1;$("fx").textContent="Toque de novo para confirmar"}};
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 $("lb").onclick=async()=>{const u=$("lu").value.trim().toLowerCase(),p=$("lp").value.normalize("NFC");$("lm").textContent="";
  if(SUPA_URL){if(!sb){$("lm").textContent="Sem conexão com o banco. Recarregue a página.";return}const{error}=await sb.auth.signInWithPassword({email:u+"@treino.app",password:p});if(error){$("lm").textContent="Não entrou. Confira usuário, senha e internet.";return}}
