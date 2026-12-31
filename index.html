@@ -30,22 +30,21 @@ main{padding-bottom:96px}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:15;gap:0;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
 #nav button{flex:1;max-width:93px;min-width:0;border:0;background:none;color:var(--soft);font-size:.7rem;padding:4px 0}#nav button span{display:block;font-size:1.35rem}
 #nav button[aria-selected=true]{background:var(--ac);color:var(--on)}
-details{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card)}details[open]{padding-bottom:12px}summary{padding:10px 0;font-weight:600;cursor:pointer}
-#tm{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:16;width:auto;border-radius:99px;padding:12px 18px}
+#tm.roda{position:fixed;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:16;width:auto;border-radius:99px;padding:12px 18px}
 </style></head><body><div id="login"><h1>Guia de treino da Lilian Maravilhosa 💗</h1>
 <label for="lu">Usuário</label><input id="lu" autocomplete="username" autocapitalize="none">
 <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password">
 <button id="lb">Entrar</button><p id="lm" role="alert"></p></div>
 <div id="bg" hidden></div><div id="fim" aria-hidden="true"></div><main hidden>
 <dialog id="dr"><h2 id="rh"></h2><img id="ri" class="rc" alt="Foto do recadinho" hidden><p id="rt"></p><button type="button" id="rf">Fechar</button></dialog>
-<dialog id="ds2"><h2>Cantinho secreto 🤫</h2><label for="rw">Recado que aparece quando ela entrar</label><textarea id="rw" rows="5" maxlength="1000"></textarea><label for="rtt">Título do recadinho</label><input id="rtt" maxlength="60"><label for="rfr">Frase fixa no topo do app</label><input id="rfr" maxlength="120"><label for="rem">Emoji da chuva do final</label><input id="rem" maxlength="4" placeholder="❤️"><label for="rfo">Foto do recadinho</label><input type="file" id="rfo" accept="image/*"><button type="button" id="rfx">Tirar foto do recadinho</button><button type="button" id="rs">Salvar recado</button>
+<dialog id="ds2"><h2>Cantinho secreto 🤫</h2><label for="rw">Recado que aparece quando ela entrar</label><textarea id="rw" rows="5" maxlength="1000"></textarea><label for="rtt">Título do recadinho</label><input id="rtt" maxlength="60"><label for="rfr">Frase fixa no topo do app</label><input id="rfr" maxlength="120"><label for="rem">Emoji da chuva do final</label><input id="rem" maxlength="4" placeholder="❤️"><label for="rfo">Foto do recadinho</label><input type="file" id="rfo" accept="image/*"><button type="button" id="rfx">Tirar foto do recadinho</button><label for="rf0">Frase na fase menstrual</label><input id="rf0" maxlength="160" placeholder="Em branco usa a frase padrão"><label for="rf1">Frase na fase folicular</label><input id="rf1" maxlength="160" placeholder="Em branco usa a frase padrão"><label for="rf2">Frase na fase ovulatória</label><input id="rf2" maxlength="160" placeholder="Em branco usa a frase padrão"><label for="rf3">Frase na fase lútea</label><input id="rf3" maxlength="160" placeholder="Em branco usa a frase padrão"><button type="button" id="rs">Salvar recado</button>
 <label for="ft">Adicionar foto de fundo</label><input type="file" id="ft" accept="image/*"><p id="fm" role="status"></p><button type="button" id="fx">Apagar todas as fotos</button><button type="button" id="sf">Fechar</button></dialog>
 <h1>Guia de treino da Lilian Maravilhosa<button type="button" class="i" id="ib" aria-label="Recadinho do Luis">i</button></h1>
 <dialog id="dl"><h2 tabindex="-1" autofocus>Pra minha Lilian 💗</h2><p>Meu amoor, aqui quem fala é advinha (seu namorado hihihi), que é completamente apaixonado e rendido por você.</p><p>Criei esse cantinho pra te lembrar que eu quero cuidar de você em todos os sentidos. Quero te ver saudável, feliz, confiante e se sentindo a mulher mais linda e poderosa desse mundo (embora que, convenhamos, essa última parte você já seja sem fazer esforço).</p><p>Quero caminhar ao seu lado nessa jornada, não só para a formatura, mas pra a vida toda, vou me dedicar junto, te incentivar, aprender com você. Quero te ver com muita saude, disposição e, principalmente, DESLUMBRANTE GORGEOUS no seu vestido de formatura. Nuh, tô até imaginando o quão gata vc vai estar.</p><p>E claro temos nossos projetos importantissimos: seus pernão Ortobom Plus Max, essa sua bunda maravilhosamente incrível (que já é uma obra de arte, mas que vamos dar aquela valorizada) e as costas dignas de uma escultura do Monte Olimpo.</p><p>Meu amor, uma coisa importante, isso aqui não é cobrança, não é comparação, nem mesmo perfeição. É sobre cuidar de você, respeitar seu tempo, e te mostrar que voce consegue, que voce é capaz, de mudar, de evoluir, de ser o que você quiser, e por fim se orgulhar de cada passo que vc deu, e eu to aqui pra andar de seu lado.</p><p>Lembre-se em cada esforço que fizer, tem duas pessoas muitos felizes e torcendo por você, Eu obviamente e Você do amanhã. Estarei te aplaudindo na primeira fileira quando estiver forte. Nos dias que estiver cansada, estarei cuidando de você. E nos dias em que duvidar de você, vou fazer questão de te lembrar da mulher incrível que eu enxergo todos os dias.</p><p>Te amo, minha pitica, minha marombinha.</p>
 <button type="button" id="ic">Também te amo</button></dialog>
 <nav id="nav"></nav><p class="s" id="st">Carregando registros…</p>
 <section id="t0">
-<div class="out" id="frase" hidden></div><div class="out" id="fase" hidden></div><div class="out" id="sem"></div>
+<div class="out" id="frase" hidden></div><div class="out" id="fase" hidden></div><div class="out" id="sem"></div><button type="button" id="spo">🎧 Abrir Spotify</button>
 <div class="r"><div><label for="dt">Dia</label><input type="date" id="dt"></div><div><label for="tp">Treino</label><select id="tp"><option>Inf A</option><option>Inf B</option><option>Superior</option></select></div></div>
 <label for="ex">Exercício</label><select id="ex"></select>
 <button type="button" id="rep">Repetir última série</button>
@@ -66,7 +65,8 @@ details{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0
 <button id="ms">Salvar medidas de hoje</button><div class="w" id="md"></div>
 <h2>Cópia de segurança</h2><button id="ex1">Baixar backup</button><label for="im">Restaurar backup</label><input type="file" id="im" accept=".json"><p id="bm" role="status"></p><button id="out1">Sair</button>
 </section>
-<section id="t5"><h2>Temas</h2><div id="temas"></div></section>
+<section id="t5"><h2>Temas</h2><div id="temas"></div><h2>Música</h2><label for="spl">Link da sua playlist do Spotify</label><input id="spl" type="url" placeholder="https://open.spotify.com/playlist/..."><button type="button" id="sps">Salvar link</button><p id="spm" role="status"></p>
+<h2>Preferências</h2><label for="c1">Tamanho da letra</label><select id="c1"><option value="16">Normal</option><option value="18">Grande</option></select><label for="c2">Corações no final da página</label><select id="c2"><option value="1">Ligados</option><option value="0">Desligados</option></select><label for="c3">Manter a tela ligada no treino</label><select id="c3"><option value="0">Não</option><option value="1">Sim</option></select></section>
 <dialog id="dtr"><h2>Ei, meu amor 🌞</h2><p>Eu tô orgulhoso de você. Estou esperando por você, e você é perfeita, linda e maravilhosa. Continua se esforçando, pois estou vendo os resultados e eles são incríveis. Eu te amo.</p><button type="button" id="trf">Também te amo</button></dialog>
 <section id="t1">
 <h2>Primeiro treino × atual</h2><div class="w" id="cmp"></div>
@@ -150,9 +150,12 @@ $("save").onclick=()=>{const s=calc();if(!s||!s.d){$("out").textContent="Preench
 function stopS(){ed=null;$("save").textContent="Salvar série";$("cx").hidden=true}
 function stopE(){edEx=null;$("nn").value="";$("add").textContent="Adicionar exercício";$("cy").hidden=true}
 let fim=0,iv=null;
-function rest(){fim=Date.now()+$("ds").value*1000;clearInterval(iv);iv=setInterval(tick,250);tick()}
-function tick(){const s=Math.ceil((fim-Date.now())/1000);if(s>0){$("tm").hidden=false;$("tm").textContent=s+" s (parar)";return}clearInterval(iv);iv=null;$("tm").textContent="Pode ir!";setTimeout(()=>{if(!iv)$("tm").hidden=true},4000);if(navigator.vibrate)navigator.vibrate(300)}
-$("tm").onclick=()=>{if(iv){clearInterval(iv);iv=null;$("tm").hidden=true}else rest()};
+var som;
+function liga(){try{som=som||new(window.AudioContext||window.webkitAudioContext)();som.resume()}catch(e){}}
+function apito(){if(!som)return;som.resume();[0,.25,.5].forEach(t=>{const o=som.createOscillator(),g=som.createGain(),i=som.currentTime+t;o.frequency.value=t==.5?1320:880;g.gain.setValueAtTime(.4,i);g.gain.exponentialRampToValueAtTime(.001,i+.2);o.connect(g);g.connect(som.destination);o.start(i);o.stop(i+.2)})}
+function rest(){liga();$("tm").classList.add("roda");fim=Date.now()+$("ds").value*1000;clearInterval(iv);iv=setInterval(tick,250);tick()}
+function tick(){const s=Math.ceil((fim-Date.now())/1000);if(s>0){$("tm").textContent=s+" s (parar)";return}clearInterval(iv);iv=null;$("tm").textContent="Pode ir!";apito();setTimeout(()=>{if(!iv)$("tm").classList.remove("roda")},4000);if(navigator.vibrate)navigator.vibrate(300)}
+$("tm").onclick=()=>{if(iv){clearInterval(iv);iv=null;$("tm").textContent="Iniciar";$("tm").classList.remove("roda")}else rest()};
 $("rep").onclick=()=>{const s=S().filter(x=>x.x==$("ex").value).pop();if(!s){$("pr").textContent="Ainda não há série deste exercício.";return}$("kg").value=s.k;$("rp").value=s.r;$("pe").value=s.p;if(s.tc)$("tc").value=s.tc;calc()};
 function pl(n,p){return n+" "+p+(n==1?"":"s")}
 function faixa(e,w){return w==2?[e.a,e.a]:w==3?[Math.max(15,e.b),Math.max(15,e.b)]:[e.a,e.b]}
@@ -207,36 +210,40 @@ let visto=false,foto=null,toques=0,tt;
 function surpresa(){if($("login").hidden){const ids=Object.keys(D.fundo);if(!D.fundo[foto])foto=ids[Math.floor(Math.random()*ids.length)]||null;
  const b=$("bg");b.hidden=!foto;if(foto&&b.dataset.f!=foto){b.dataset.f=foto;b.style.backgroundImage="linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 70%,transparent)),url("+D.fundo[foto].img+")"}
  const r=D.extra.recado;if(!visto&&r&&(r.t||D.extra.fotorec&&D.extra.fotorec.img)){visto=true;$("rt").textContent=r.t;$("rh").textContent=r.h||"Recadinho pra você 💌";const im=D.extra.fotorec&&D.extra.fotorec.img;$("ri").hidden=!im;if(im)$("ri").src=im;$("dr").showModal()}}}
-document.querySelector("main h1").addEventListener("click",e=>{if(e.target.closest("button"))return;clearTimeout(tt);tt=setTimeout(()=>toques=0,1500);if(++toques==5){toques=0;const r=D.extra.recado||{};$("rw").value=r.t||"";$("rtt").value=r.h||"";$("rfr").value=r.fr||"";$("rem").value=r.em||"";$("fm").textContent="";$("ds2").showModal()}});
+document.querySelector("main h1").addEventListener("click",e=>{if(e.target.closest("button"))return;clearTimeout(tt);tt=setTimeout(()=>toques=0,1500);if(++toques==5){toques=0;const r=D.extra.recado||{};$("rw").value=r.t||"";$("rtt").value=r.h||"";$("rfr").value=r.fr||"";$("rem").value=r.em||"";$("fm").textContent="";F.forEach((n,i)=>$("rf"+i).value=(D.extra.fases||{})[n]||"");$("ds2").showModal()}});
 $("rf").onclick=()=>$("dr").close();$("sf").onclick=()=>$("ds2").close();
 $("rs").onclick=async()=>{visto=true;await put("extra","recado",{t:$("rw").value.trim(),h:$("rtt").value.trim(),fr:$("rfr").value.trim(),em:$("rem").value.trim()});$("fm").textContent=$("st").textContent.startsWith("Não")?$("st").textContent:"Recado salvo."};
 $("ft").onchange=async()=>{try{const i=await createImageBitmap($("ft").files[0]),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);const id=uid();foto=id;await put("fundo",id,{img:c.toDataURL("image/jpeg",.75)});$("fm").textContent=$("st").textContent.startsWith("Não")?$("st").textContent:"Foto salva."}catch(e){$("fm").textContent="Não consegui abrir essa imagem. Tente JPG ou PNG."}$("ft").value=""};
 $("fx").onclick=async()=>{if($("fx").dataset.ok){for(const id of Object.keys(D.fundo))await del("fundo",id);delete $("fx").dataset.ok;$("fx").textContent="Apagar todas as fotos";$("fm").textContent="Fotos apagadas."}else{$("fx").dataset.ok=1;$("fx").textContent="Toque de novo para confirmar"}};
 /* bg, card, texto, texto suave, borda, destaque, texto no destaque */
-var TEMAS={padrao:["Padrão"],love:["Love 💕","#ffe4ec","#fff5f8","#4a0d24","#8a3d5a","#f5b5c8","#c2185b","#fff"],sangue:["Sangue nos olhos 🔥","#0a0606","#190d0d","#f5e9e9","#b39a9a","#4a1a1a","#d11a1a","#fff"],calma:["Antiestresse 🤍","#ffffff","#f7f8f8","#2f3a3a","#667272","#e3e7e7","#4f6f6a","#fff"],gluteos:["Glúteos formosos 🍑","#241a12","#35271b","#f8ecdd","#cdb497","#6b4e32","#d39a5c","#241a12"],tristonha:["Tristonha 🌈","#fff3c4","#ffffff","#33205c","#6b5890","#ffd166","#d6336c","#fff"]};
+var TEMAS={padrao:["Padrão"],love:["Love 💕","#ffe4ec","#fff5f8","#4a0d24","#8a3d5a","#f5b5c8","#c2185b","#fff"],sangue:["Sangue nos olhos 🔥","#0a0606","#190d0d","#f5e9e9","#b39a9a","#4a1a1a","#d11a1a","#fff"],calma:["Antiestresse 🤍","#ffffff","#f7f8f8","#2f3a3a","#667272","#e3e7e7","#4f6f6a","#fff"],gluteos:["Glúteos formosos 🍑","#241a12","#35271b","#f8ecdd","#cdb497","#6b4e32","#d39a5c","#241a12"],tristonha:["Tristonha 😢","#fff3c4","#ffffff","#33205c","#6b5890","#ffd166","#d6336c","#fff"]};
 var VARS=["--bg","--card","--ink","--soft","--line","--ac","--on"];
 var FASES={Menstrual:"Pegue leve, amor, beba mais água. Te amo. Se eu não tiver te dado chocolate, pode me bater 🍫<br><small>Nenhum exercício é proibido. Com cólica, fluxo intenso ou tontura, tire uns 10% da carga e uma série, e pegue leve no leg press, hack, RDL, elevação pélvica pesada e abdômen. Dor forte: descanse.</small>",Folicular:"Fase proliferativa: arrasa nesse treino, amor, bota peso nessa bunda! 🍑<br><small>Se estiver bem disposta, tente mais 1 rep ou um degrau de carga.</small>",Ovulatória:"Você tá um furacão, amor. Vai com tudo, mas capricha na técnica 💪<br><small>Aqueça bem antes das séries pesadas.</small>","Lútea":"Vai no seu ritmo, minha marombinha. Todo treino conta 💗<br><small>Se o cansaço bater, descanse mais entre as séries e mantenha a carga.</small>"};
 function extras(){if(!FASES)return;const t=TEMAS[(D.extra.tema||{}).n]||TEMAS.padrao,s=document.documentElement.style;VARS.forEach((v,i)=>t[i+1]?s.setProperty(v,t[i+1]):s.removeProperty(v));
- const r=D.extra.recado||{};$("frase").hidden=!r.fr;$("frase").textContent=r.fr||"";const c=cycle(),m=c&&FASES[c.f];$("fase").hidden=!m;$("fase").innerHTML=m||""}
+ const r=D.extra.recado||{};$("frase").hidden=!r.fr;$("frase").textContent=r.fr||"";const c=cycle(),m=c&&FASES[c.f];$("fase").hidden=!m;const meu=m&&(D.extra.fases||{})[c.f];$("fase").innerHTML=m?(meu?esc(meu)+m.slice(m.indexOf("<br>")):m):"";
+ const g=D.extra.config||{};document.body.style.fontSize=(g.c1||16)+"px";["c1","c2","c3"].forEach(k=>{if(g[k])$(k).value=g[k]});if(g.sp&&document.activeElement!=$("spl"))$("spl").value=g.sp;tela()}
 for(const n in TEMAS){const b=document.createElement("button");b.textContent=TEMAS[n][0];b.onclick=()=>{put("extra","tema",{n});if(n=="tristonha")$("dtr").showModal()};$("temas").append(b)}
 $("trf").onclick=()=>$("dtr").close();
 $("rfo").onchange=async()=>{try{const i=await createImageBitmap($("rfo").files[0]),k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);await put("extra","fotorec",{img:c.toDataURL("image/jpeg",.75)});$("fm").textContent="Foto do recadinho salva."}catch(e){$("fm").textContent="Não consegui abrir essa imagem."}};
 $("rfx").onclick=async()=>{await del("extra","fotorec");$("fm").textContent="Foto do recadinho removida."};
 let noFim=false,some;
 addEventListener("scroll",()=>{const fim=scrollY>40&&innerHeight+scrollY>=document.documentElement.scrollHeight-4;
- if(fim&&!noFim&&$("login").hidden){const o=$("fim"),im=D.fundo[foto];o.innerHTML=im?"<div style='background-image:url("+im.img+")'></div>":"";
+ if(fim&&!noFim&&(D.extra.config||{}).c2!="0"&&$("login").hidden){const o=$("fim"),im=D.fundo[foto];o.innerHTML=im?"<div style='background-image:url("+im.img+")'></div>":"";
   for(let i=0;i<18;i++){const x=document.createElement("span");x.textContent=(D.extra.recado||{}).em||"❤️";x.style.left=Math.random()*92+"%";x.style.animationDelay=Math.random()+"s";o.append(x)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("v")));clearTimeout(some);some=setTimeout(()=>o.classList.remove("v"),4000)}
  noFim=fim});
-{const m=document.createElement("details");m.innerHTML="<summary>Mais opções</summary>";
-const lb=i=>document.querySelector("label[for="+i+"]"),dia=$("dt").parentElement,linha=$("ds").closest(".r"),tm=$("tm");
-m.append(dia,$("rep"),lb("wk"),$("wk"),lb("tc"),$("tc"),$("tc").nextElementSibling||"");
-const dica=[...$("t0").querySelectorAll("small")].find(x=>x.textContent.startsWith("Esforço 7"));if(dica)m.append(dica);
-m.append(linha);$("save").before(m);
-const ini=document.createElement("button");ini.type="button";ini.style.margin="0";ini.textContent="Iniciar descanso";ini.onclick=()=>rest();
-lb("tm").removeAttribute("for");tm.replaceWith(ini);tm.hidden=true;document.querySelector("main").append(tm);
-const t=$("all").previousElementSibling;$("t1").append(t,$("all"));
-["🏋️","📈","🌙","📝","🎓","⚙️"].forEach((ic,i)=>{const b=$("nav").children[i],n=i==5?"Temas":b.textContent;b.innerHTML="<span aria-hidden='true'>"+ic+"</span>"+n})}
+{const t=$("all").previousElementSibling;$("t1").append(t,$("all"));
+["🏋️","📈","🌙","📝","🎓","⚙️"].forEach((ic,i)=>{const b=$("nav").children[i],n=i==5?"Ajustes":b.textContent;b.innerHTML="<span aria-hidden='true'>"+ic+"</span>"+n})}
+var F=["Menstrual","Folicular","Ovulatória","Lútea"];
+$("rs").addEventListener("click",()=>put("extra","fases",Object.fromEntries(F.map((n,i)=>[n,$("rf"+i).value.trim()]))));
+function cfg(k,v){put("extra","config",{...D.extra.config,[k]:v})}
+["c1","c2","c3"].forEach(k=>$(k).onchange=()=>cfg(k,$(k).value));
+const okSp=u=>u.startsWith("https://open.spotify.com/")||u.startsWith("spotify:");
+$("sps").onclick=()=>{const u=$("spl").value.trim();if(u&&!okSp(u)){$("spm").textContent="Cole um link que comece com https://open.spotify.com/";return}cfg("sp",u);$("spm").textContent="Link salvo."};
+$("spo").onclick=()=>{const u=(D.extra.config||{}).sp;window.open(u&&okSp(u)?u:"https://open.spotify.com/","_blank")};
+var trava=null,pedindo=false;
+async function tela(){const quer=(D.extra.config||{}).c3=="1";try{if(quer&&!pedindo&&(!trava||trava.released)&&navigator.wakeLock){pedindo=true;trava=await navigator.wakeLock.request("screen")}else if(!quer&&trava){await trava.release();trava=null}}catch(e){}pedindo=false}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tela()});
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 $("lb").onclick=async()=>{const u=$("lu").value.trim().toLowerCase(),p=$("lp").value.normalize("NFC");$("lm").textContent="";
  if(SUPA_URL){if(!sb){$("lm").textContent="Sem conexão com o banco. Recarregue a página.";return}const{error}=await sb.auth.signInWithPassword({email:u+"@treino.app",password:p});if(error){$("lm").textContent="Não entrou. Confira usuário, senha e internet.";return}}
